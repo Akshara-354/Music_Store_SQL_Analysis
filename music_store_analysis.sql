@@ -35,10 +35,6 @@ order by total desc
 limit 1;
 
 --Q6)Write query to return email,1st name,last name,& genre of all rock music listerners.Return your list ordered alphabetically by email starting with A
-Select *
-from genre;
-
-
 Select distinct email,first_name,last_name
 from customer join invoice 
 on customer.customer_id = invoice.customer_id join invoice_line 
@@ -50,7 +46,7 @@ WHERE track_id in(
 )
 order by email;
 
---Q6) Lets invite artist who have written the most rock music in our dataset.return artist name and total track count of the top 10 rock bands
+--Q7) Lets invite artist who have written the most rock music in our dataset.return artist name and total track count of the top 10 rock bands
 Select artist.Name,Count(artist.artist_id) as number_of_songs
 from track
 join album on album.album_id = track.album_id
